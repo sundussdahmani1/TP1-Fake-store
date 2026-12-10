@@ -140,7 +140,7 @@
 
 <script setup>
 const categories = ["electronics", "jewelery", "men's clothing", "women's clothing"]
-const { data: allProducts } = await useFetch('https://fakestoreapi.com/products')
+const { data: allProducts } = await useFetch('https://fakestoreapi.com/products', { server: false })
 
 const trending = computed(() => (allProducts.value || []).slice(0, 4))
 const heroImage = computed(() => (allProducts.value || [])[2]?.image || (allProducts.value || [])[0]?.image || '')
